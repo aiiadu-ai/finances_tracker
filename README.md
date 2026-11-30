@@ -2,6 +2,15 @@
 
 A personal finance tracker: a mobile-first website and a Telegram bot, built for a single user.
 
+## What it does
+
+- **Imports bank statements.** Monobank cards are read every 10 minutes, each line is saved once.
+- **Sorts by rules.** Bank rules put transactions into categories; anything unknown waits in an inbox to sort on the site or in the bot, and the choice is remembered as a new rule.
+- **Detects transfers** between your own accounts automatically.
+- **Plan vs reality.** Every month is compared with the yearly plan, with analytics and jars, in ₴ and €.
+- **Telegram bot.** Sort entries and check the month from the chat.
+- **Safe by design.** Daily database backups, no public port, secrets only in `.env`.
+
 ## Status
 
 Stage 7 of 8: Monobank import (cards read every 10 minutes, bank rules, entries to sort on the site and in the bot), the Telegram bot and the site with the month against the year plan, analytics, jars and settings.
@@ -46,7 +55,7 @@ Tokens live only in `.env`, and the database lives in `data/`. Git ignores both,
 
 ## On the server
 
-The site runs on the Hetzner server (code in `~/finance`) as the systemd service `finance`.
+The site runs on a small Linux server (code in `~/finance`) as the systemd service `finance`.
 It listens only on `127.0.0.1:8000`; `tailscale serve` shows it inside the Tailscale network, at the
 `https://<server>.<tailnet>.ts.net` address (run `tailscale serve status` on the server to see it).
 It is not on the public internet: open it from a device with Tailscale switched on (phone or computer,
@@ -59,9 +68,9 @@ The code comes from the public GitHub repo `aiiadu-ai/finances_tracker` (the ser
 
 `~/finance/deploy/update.sh` brings the server to the released version (branch `main`). `~/finance/deploy/update.sh <branch>` shows a change before it is released; running it again without a branch returns to `main`.
 
-1. **On the laptop**, in `~/projects/finance`: check the tests pass (`.venv/bin/python -m pytest`),
+1. **On your computer**, in the project folder: check the tests pass (`.venv/bin/python -m pytest`),
    commit, and push: `git push`.
-2. **On the server**: connect (`ssh <user>@<server>` from the laptop)
+2. **On the server**: connect (`ssh <user>@<server>`)
    and run:
 
    ```
