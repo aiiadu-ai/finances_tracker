@@ -5,10 +5,10 @@ After=network.target
 
 [Service]
 Type=simple
-User=aiia
-WorkingDirectory=/home/aiia/finance
+User=<user>
+WorkingDirectory=/home/<user>/finance
 # Only localhost: the site is reached through `tailscale serve`, never from the public internet.
-ExecStart=/home/aiia/finance/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+ExecStart=/home/<user>/finance/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
 Restart=on-failure
 RestartSec=5
 # The server is small (~1 GB) and shared with claude-bot: keep this service on a short leash.

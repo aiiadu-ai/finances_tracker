@@ -42,12 +42,11 @@ Tokens live only in `.env`, and the database lives in `data/`. Git ignores both,
 
 ## More
 
-- `CLAUDE.md`: the full project description, rules and stage plan
 - `DESIGN.md`: the design system
 
 ## On the server
 
-The site runs on the Hetzner server (user `aiia`, code in `~/finance`) as the systemd service `finance`.
+The site runs on the Hetzner server (code in `~/finance`) as the systemd service `finance`.
 It listens only on `127.0.0.1:8000`; `tailscale serve` shows it inside the Tailscale network, at the
 `https://<server>.<tailnet>.ts.net` address (run `tailscale serve status` on the server to see it).
 It is not on the public internet: open it from a device with Tailscale switched on (phone or computer,
@@ -62,7 +61,7 @@ The code comes from the public GitHub repo `aiiadu-ai/finances_tracker` (the ser
 
 1. **On the laptop**, in `~/projects/finance`: check the tests pass (`.venv/bin/python -m pytest`),
    commit, and push: `git push`.
-2. **On the server**: connect (`ssh finance-server` from the laptop; the server's address is in `~/.ssh/config`)
+2. **On the server**: connect (`ssh <user>@<server>` from the laptop)
    and run:
 
    ```
@@ -100,8 +99,8 @@ sudo systemctl start finance
 ### First-time setup (for the record)
 
 Tailscale installed on the server and joined to the account (`sudo tailscale up`); the site exposed with
-`sudo tailscale serve --bg 8000`; `deploy/finance.service` copied to `/etc/systemd/system/` and enabled with
-`sudo systemctl enable --now finance`; the backup line added to the crontab of `aiia`.
+`sudo tailscale serve --bg 8000`; `deploy/finance.service` (put your server username instead of `<user>`) copied to `/etc/systemd/system/` and enabled with
+`sudo systemctl enable --now finance`; the backup line added to the crontab of the server user.
 
 ### The Telegram bot
 
@@ -125,7 +124,7 @@ After the first setup, `~/finance/deploy/update.sh` restarts the bot together wi
 `MONOBANK_ACCOUNTS` and saves new lines (₴ and € only; each line once). It runs from cron every 10 minutes:
 
 ```
-*/10 * * * * cd /home/aiia/finance && flock -n /tmp/monosync.lock .venv/bin/python -m monosync >> data/monosync.log 2>&1
+*/10 * * * * cd /home/<user>/finance && flock -n /tmp/monosync.lock .venv/bin/python -m monosync >> data/monosync.log 2>&1
 ```
 
 `.env` needs `MONOBANK_TOKEN` and `MONOBANK_ACCOUNTS` (`python -m monosync --accounts` lists the ids).

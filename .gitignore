@@ -11,3 +11,6 @@ export_*
 
 # Third-party design references (not ours to publish)
 docs/refs/
+
+# Claude Code instructions (personal, not published)
+CLAUDE.md
